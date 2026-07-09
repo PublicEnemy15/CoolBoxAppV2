@@ -23,9 +23,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import val.modal.ModalDialog;
+import val.modal.Toast;
 import val.modal.component.SimpleModalBorder;
 import val.modal.option.Location;
 import val.modal.option.Option;
+import val.modal.toast.option.ToastBorderStyle;
+import val.modal.toast.option.ToastLocation;
+import val.modal.toast.option.ToastOption;
+import val.modal.toast.option.ToastStyle;
 
 @SystemForm(name = "Punto de Venta", description = "Registro de ventas", tags = {"card"})
 public class FormPOS extends Form {
@@ -166,6 +171,7 @@ private Component createFilterCard() {
     JButton btnBuscar = new JButton("Limpiar carrito");
     btnBuscar.addActionListener(e -> {
         // ejecutar búsqueda
+        showCarritoLimpiadoToast();
     });
 
     JButton btnReportar = new JButton("Reportar un producto");
@@ -251,6 +257,30 @@ private SimpleCard createTotalesCard() {
     card.addContent(btnHacerVenta, "growx,span 2,height 45,gapy 6 0");
 
     return card;
+}
+
+private void showCarritoLimpiadoToast() {
+    ToastOption option = Toast.createOption();
+
+    option.setAnimationEnabled(true)
+            .setPauseDelayOnHover(true)
+            .setAutoClose(true)
+            .setCloseOnClick(false)
+            .setHeavyWeight(true);
+
+    option.getLayoutOption()
+            .setLocation(ToastLocation.from(Location.CENTER, Location.TOP));
+
+    option.getStyle()
+            .setBackgroundType(ToastStyle.BackgroundType.DEFAULT)
+            .setShowIcon(true)
+            .setShowLabel(true)
+            .setIconSeparateLine(true)
+            .setShowCloseButton(true)
+            .getBorderStyle()
+            .setBorderType(ToastBorderStyle.BorderType.NONE);
+
+    Toast.show(this, Toast.Type.SUCCESS, "Carrito limpiado correctamente", option);
 }
 
 private void showModal() {
