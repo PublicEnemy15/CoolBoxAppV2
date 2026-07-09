@@ -11,7 +11,6 @@ import coolbox.app.demo.model.ModelProfile;
 import coolbox.app.demo.sample.csv.CSVDataReader;
 import coolbox.app.demo.sample.csv.ResponseCSV;
 import coolbox.app.demo.simple.InputFormAdminProductos;
-import coolbox.app.demo.simple.InputReportarProducto;
 import coolbox.app.demo.system.Form;
 import coolbox.app.demo.utils.table.ProductoFilterRenderer;
 import coolbox.app.demo.utils.SystemForm;
@@ -265,6 +264,7 @@ private Component createHeaderAction() {
     JButton cmdLimpiarFiltro = new JButton("Limpiar filtro");
 
     cmdCreate.addActionListener(e -> showModal());
+    cmdEdit.addActionListener(e -> showModal());
 
     cmdLimpiarFiltro.addActionListener(e -> {
         txtSearch.setText("");

@@ -54,10 +54,8 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
 
         this.user = user;
 
-        // set user to menu validation
         MyMenuValidation.setUser(user);
 
-        // setup drawer header
         SimpleHeader header = (SimpleHeader) getHeader();
         SimpleHeaderData data = header.getSimpleHeaderData();
         AvatarIcon icon = (AvatarIcon) data.getIcon();
@@ -77,7 +75,6 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
         super(createSimpleMenuOption());
         LightDarkButtonFooter lightDarkButtonFooter = (LightDarkButtonFooter) getFooter();
         lightDarkButtonFooter.addModeChangeListener(isDarkMode -> {
-            // event for light dark mode changed
         });
     }
 
@@ -120,7 +117,6 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
     }
 
     public static MenuOption createSimpleMenuOption() {
-        // create simple menu option
         MenuOption simpleMenuOption = new MenuOption();
 
         MenuItem[] items = new MenuItem[]{
@@ -135,34 +131,7 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
                         .subMenu("Punto de Venta", FormPOS.class),
                 new Item("Area de Notificaciones", "pack.svg")
                         .subMenu("Reportes", FormReportes.class),
-                new Item("TestMenu1", "email.svg")
-                        .subMenu("Inbox")
-                        
-                        .subMenu(
-                                new Item("Group Read")
-                                        .subMenu("Read 1")
-                                        .subMenu("Read 2")
-                                        .subMenu(
-                                                new Item("Group Item")
-                                                        .subMenu("Item 1")
-                                                        .subMenu("Item 2")
-                                                        .subMenu("Item 3")
-                                                        .subMenu("Item 4")
-                                                        .subMenu("Item 5")
-                                                        .subMenu("Item 6")
-                                        )
-                                        .subMenu("Read 3")
-                                        .subMenu("Read 4")
-                                        .subMenu("Read 5")
-                        )
-                        .subMenu("Compost"),
-                new Item("TestMenu2", "chat.svg"),
-                new Item("TestMenu3", "calendar.svg"),
                 new Item.Label("Otros"),
-                new Item("TestMenu1", "plugin.svg")
-                        .subMenu("Plugin 1")
-                        .subMenu("Plugin 2")
-                        .subMenu("Plugin 3"),
                 new Item("Configuracion", "setting.svg", FormSetting.class),
                 new Item("About", "about.svg"),
                 new Item("Logout", "logout.svg")
@@ -174,7 +143,6 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
             public void styleMenuItem(JButton menu, int[] index, boolean isMainItem) {
                 boolean isTopLevel = index.length == 1;
                 if (isTopLevel) {
-                    // adjust item menu at the top level because it's contain icon
                     menu.putClientProperty(FlatClientProperties.STYLE, "" +
                             "margin:-1,0,-1,0;");
                 }
@@ -193,11 +161,11 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
             System.out.println("Drawer menu selected " + Arrays.toString(index));
             Class<?> itemClass = action.getItem().getItemClass();
             int i = index[0];
-            if (i == 9) {
+            if (i == 5) {
                 action.consume();
                 FormManager.showAbout();
                 return;
-            } else if (i == 10) {
+            } else if (i == 6) {
                 action.consume();
                 FormManager.logout();
                 return;
