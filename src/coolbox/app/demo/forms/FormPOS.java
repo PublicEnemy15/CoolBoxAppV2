@@ -181,8 +181,16 @@ private Component createSummary() {
     JPanel panel = new JPanel(new MigLayout("wrap,fillx,insets 15", "[fill]", "[fill,grow][grow 0]"));
     panel.setBorder(new TitledBorder("Resumen de compra"));
 
-    JPanel content = new JPanel(new MigLayout("wrap,fillx,insets 0"));
-    JScrollPane scrollContent = new JScrollPane(content);
+    panelResumenContent = new JPanel(new MigLayout("wrap,fillx,insets 10"));
+    panelResumenContent.putClientProperty(FlatClientProperties.STYLE, "" +
+            "background:$Table.background;" +
+            "arc:8;");
+
+    lbCarritoVacio = new JLabel("No hay productos en el carrito", SwingConstants.CENTER);
+    lbCarritoVacio.putClientProperty(FlatClientProperties.STYLE, "foreground:$Label.disabledForeground;");
+    panelResumenContent.add(lbCarritoVacio, "growx,gapy 20 20");
+
+    JScrollPane scrollContent = new JScrollPane(panelResumenContent);
     scrollContent.setBorder(BorderFactory.createEmptyBorder());
     scrollContent.getVerticalScrollBar().setUnitIncrement(10);
     scrollContent.getVerticalScrollBar().putClientProperty(FlatClientProperties.STYLE, "" +
@@ -258,4 +266,6 @@ private void showModal() {
 
     private JPanel panelCard;
     private ResponsiveLayout responsiveLayout;
+    private JPanel panelResumenContent;
+    private JLabel lbCarritoVacio;
 }
