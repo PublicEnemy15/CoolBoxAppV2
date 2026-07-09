@@ -58,10 +58,6 @@ public class CSVDataReader {
         return new CSVDataReader(columns, rows);
     }
 
-    /**
-     * Code from ChatGPT
-     * To parse the csv row to array
-     */
     private static String[] parseCSVLine(String line) {
         List<String> result = new ArrayList<>();
         StringBuilder currentField = new StringBuilder();

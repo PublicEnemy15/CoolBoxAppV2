@@ -8,14 +8,14 @@ import java.sql.Statement;
 
 public class TestConnection {
     public static void main(String[] args) {
-        System.out.println("Starting Turso DB schema diagnostic...");
+        System.out.println("pensando");
         try {
             Connection conn = TursoConnection.getInstance().getConexion();
             if (conn == null) {
-                System.err.println("Failed to obtain connection!");
+                System.err.println("No se pudo establecer la cone");
                 return;
             }
-            System.out.println("Successfully connected to Turso DB!");
+            System.out.println("Se hizo la luz");
             
             String[] tables = {"products", "sales", "sale_items", "users"};
             for (String table : tables) {
@@ -28,7 +28,7 @@ public class TestConnection {
                         System.out.printf("  Column: %-20s Type: %-15s\n", md.getColumnName(i), md.getColumnTypeName(i));
                     }
                 } catch (Exception e) {
-                    System.err.println("Error querying table " + table + ": " + e.getMessage());
+                    System.err.println("Error " + table + ": " + e.getMessage());
                 }
             }
         } catch (Exception e) {
