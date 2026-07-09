@@ -11,7 +11,7 @@ import val.extras.AvatarIcon;
 import coolbox.app.demo.Demo;
 import coolbox.app.demo.forms.FormInput;
 import coolbox.app.demo.forms.FormReportes;
-import coolbox.app.demo.forms.FormResponsiveLayout1;
+import coolbox.app.demo.forms.FormPOS;
 import coolbox.app.demo.model.ModelUser;
 import coolbox.app.demo.system.AllForms;
 import coolbox.app.demo.system.Form;
@@ -132,7 +132,7 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
                         .subMenu("Administrar Ventas", FormAdminVentas.class)
                         .subMenu("Administrar Nomina", FormInput.class),
                 new Item("Area de Staff", "components.svg")
-                        .subMenu("Punto de Venta", FormResponsiveLayout1.class),
+                        .subMenu("Punto de Venta", FormPOS.class),
                 new Item("Area de Notificaciones", "pack.svg")
                         .subMenu("Reportes", FormReportes.class),
                 new Item("TestMenu1", "email.svg")

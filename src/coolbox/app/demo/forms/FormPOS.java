@@ -5,8 +5,6 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import coolbox.app.demo.component.dashboard.SimpleCard;
 import net.miginfocom.swing.MigLayout;
 import coolbox.app.demo.forms.other.Card;
-import coolbox.app.demo.forms.other.ComboField;
-import coolbox.app.demo.forms.other.DateField;
 import coolbox.app.demo.layout.ResponsiveLayout;
 import coolbox.app.demo.model.ModelProduct;
 import coolbox.app.demo.sample.csv.CSVDataReader;
@@ -19,10 +17,7 @@ import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -33,11 +28,11 @@ import val.modal.option.Location;
 import val.modal.option.Option;
 
 @SystemForm(name = "Punto de Venta", description = "Registro de ventas", tags = {"card"})
-public class FormResponsiveLayout1 extends Form {
+public class FormPOS extends Form {
 
     private final ExecutorService imageLoader = Executors.newFixedThreadPool(4);
 
-    public FormResponsiveLayout1() {
+    public FormPOS() {
         init();
     }
 
@@ -173,17 +168,11 @@ private Component createFilterCard() {
         // ejecutar búsqueda
     });
 
-    JButton btnExportar = new JButton("Aplicar Filtros");
-    btnExportar.addActionListener(e -> {
-        // exportar
-    });
-
     JButton btnReportar = new JButton("Reportar un producto");
     btnReportar.addActionListener(e -> showModal());
 
     card.addContent(txtSearch, "width 200,aligny bottom");
     card.addContent(btnBuscar, "width 100,aligny bottom");
-    card.addContent(btnExportar, "width 100,aligny bottom");
     card.addContent(btnReportar, "width 100,aligny bottom");
     return card;
 }
