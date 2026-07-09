@@ -6,7 +6,12 @@ import coolbox.app.demo.forms.other.MultiSelectComboField;
 import java.util.Arrays;
 import net.miginfocom.swing.MigLayout;
 import val.modal.ModalDialog;
+import val.modal.Toast;
 import val.modal.component.SimpleModalBorder;
+import val.modal.toast.option.ToastBorderStyle;
+import val.modal.toast.option.ToastLocation;
+import val.modal.toast.option.ToastOption;
+import val.modal.toast.option.ToastStyle;
 import coolbox.app.demo.model.ModelProfile;
 import coolbox.app.demo.sample.csv.CSVDataReader;
 import coolbox.app.demo.sample.csv.ResponseCSV;
@@ -269,6 +274,7 @@ private Component createHeaderAction() {
     cmdLimpiarFiltro.addActionListener(e -> {
         txtSearch.setText("");
         filterCombo.resetToPlaceholder();
+        showFiltroLimpiadoToast();
     });
 
     panel.add(txtSearch);
@@ -308,6 +314,30 @@ private Component createHeaderAction() {
         panel.add(lbTitle);
         panel.add(text, "width 500");
         return panel;
+    }
+
+    private void showFiltroLimpiadoToast() {
+        ToastOption option = Toast.createOption();
+
+        option.setAnimationEnabled(true)
+                .setPauseDelayOnHover(true)
+                .setAutoClose(true)
+                .setCloseOnClick(false)
+                .setHeavyWeight(true);
+
+        option.getLayoutOption()
+                .setLocation(ToastLocation.from(Location.CENTER, Location.TOP));
+
+        option.getStyle()
+                .setBackgroundType(ToastStyle.BackgroundType.DEFAULT)
+                .setShowIcon(true)
+                .setShowLabel(true)
+                .setIconSeparateLine(true)
+                .setShowCloseButton(true)
+                .getBorderStyle()
+                .setBorderType(ToastBorderStyle.BorderType.NONE);
+
+        Toast.show(this, Toast.Type.SUCCESS, "Filtro limpiado correctamente", option);
     }
 
     private void showModal(String title) {
