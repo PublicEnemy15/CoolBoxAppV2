@@ -9,7 +9,6 @@ import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import val.extras.AvatarIcon;
 import coolbox.app.demo.Demo;
-import coolbox.app.demo.forms.FormInput;
 import coolbox.app.demo.forms.FormReportes;
 import coolbox.app.demo.forms.FormPOS;
 import coolbox.app.demo.model.ModelUser;
@@ -125,8 +124,7 @@ public class MyDrawerBuilder extends SimpleDrawerBuilder {
                 new Item.Label("MENU"),
                 new Item("Area de administracion", "forms.svg")
                         .subMenu("Administrar Productos", FormAdminProductos.class)
-                        .subMenu("Administrar Ventas", FormAdminVentas.class)
-                        .subMenu("Administrar Nomina", FormInput.class),
+                        .subMenu("Administrar Ventas", FormAdminVentas.class),
                 new Item("Area de Staff", "components.svg")
                         .subMenu("Punto de Venta", FormPOS.class),
                 new Item("Area de Notificaciones", "pack.svg")
