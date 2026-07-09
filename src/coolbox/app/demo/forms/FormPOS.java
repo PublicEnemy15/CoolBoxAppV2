@@ -215,8 +215,8 @@ private SimpleCard createTotalesCard() {
     SimpleCard card = new SimpleCard("wrap,fillx,insets 15 20 15 20", "[]push[]");
 
     // Productos Total
-    JLabel lbProductosTotalTitle = new JLabel("Productos Total:");
-    JLabel lbProductosTotalValue = new JLabel("S/ 0.00");
+    JLabel lbProductosTotalTitle = new JLabel("Productos en Total:");
+    JLabel lbProductosTotalValue = new JLabel("0");
     card.addContent(lbProductosTotalTitle);
     card.addContent(lbProductosTotalValue, "wrap");
 
