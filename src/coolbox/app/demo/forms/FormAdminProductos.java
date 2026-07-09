@@ -263,8 +263,8 @@ private Component createHeaderAction() {
     JButton cmdDelete = new JButton("Eliminar");
     JButton cmdLimpiarFiltro = new JButton("Limpiar filtro");
 
-    cmdCreate.addActionListener(e -> showModal());
-    cmdEdit.addActionListener(e -> showModal());
+    cmdCreate.addActionListener(e -> showModal("Agregar nuevo producto"));
+    cmdEdit.addActionListener(e -> showModal("Editar producto"));
 
     cmdLimpiarFiltro.addActionListener(e -> {
         txtSearch.setText("");
@@ -310,14 +310,14 @@ private Component createHeaderAction() {
         return panel;
     }
 
-    private void showModal() {
+    private void showModal(String title) {
         Option option = ModalDialog.createOption();
         option.getLayoutOption()
                 .setSize(-1, 1f)
                 .setLocation(Location.TRAILING, Location.TOP)
                 .setAnimateDistance(0.7f, 0);
         ModalDialog.showModal(this, new SimpleModalBorder(
-                new InputFormAdminProductos(), "Agregar nuevo producto", SimpleModalBorder.YES_NO_OPTION,
+                new InputFormAdminProductos(), title, SimpleModalBorder.YES_NO_OPTION,
                 (controller, action) -> { }), option);
     }
 
