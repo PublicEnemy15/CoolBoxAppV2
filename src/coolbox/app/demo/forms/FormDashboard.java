@@ -9,13 +9,7 @@ import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.formdev.flatlaf.util.UIScale;
 import net.miginfocom.swing.MigLayout;
-import org.jfree.chart.renderer.xy.CandlestickRenderer;
-import coolbox.app.demo.component.ToolBarSelection;
-import coolbox.app.demo.component.chart.renderer.other.ChartCandlestickRenderer;
-import coolbox.app.demo.component.chart.themes.ColorThemes;
 import coolbox.app.demo.component.chart.themes.DefaultChartTheme;
-import coolbox.app.demo.component.chart.utils.ToolBarCategoryOrientation;
-import coolbox.app.demo.component.chart.utils.ToolBarTimeSeriesChartRenderer;
 import coolbox.app.demo.component.dashboard.CardBox;
 import coolbox.app.demo.sample.SampleData;
 import coolbox.app.demo.system.Form;
@@ -67,28 +61,14 @@ public class FormDashboard extends Form {
     }
 
     private void createTitle() {
-        JPanel panel = new JPanel(new MigLayout("fillx", "[]push[][]"));
+        JPanel panel = new JPanel(new MigLayout("fillx", "[]push[]"));
         JLabel title = new JLabel("Dashboard");
         title.setFont(AppFonts.TITLE);
 
         title.putClientProperty(FlatClientProperties.STYLE, "" +
                 "font:bold +3");
 
-        ToolBarSelection<ColorThemes> toolBarSelection = new ToolBarSelection<>(ColorThemes.values(), colorThemes -> {
-            if (DefaultChartTheme.setChartColors(colorThemes)) {
-                DefaultChartTheme.applyTheme(timeSeriesChart.getFreeChart());
-                DefaultChartTheme.applyTheme(candlestickChart.getFreeChart());
-                DefaultChartTheme.applyTheme(barChart.getFreeChart());
-                DefaultChartTheme.applyTheme(pieChart.getFreeChart());
-                DefaultChartTheme.applyTheme(spiderChart.getFreeChart());
-                cardBox.setCardIconColor(0, DefaultChartTheme.getColor(0));
-                cardBox.setCardIconColor(1, DefaultChartTheme.getColor(1));
-                cardBox.setCardIconColor(2, DefaultChartTheme.getColor(2));
-                cardBox.setCardIconColor(3, DefaultChartTheme.getColor(3));
-            }
-        });
         panel.add(title);
-        panel.add(toolBarSelection);
         add(panel);
     }
 
@@ -122,18 +102,6 @@ public class FormDashboard extends Form {
         timeSeriesChart = new TimeSeriesChart();
         candlestickChart = new CandlestickChart();
         barChart = new BarChart();
-        timeSeriesChart.add(new ToolBarTimeSeriesChartRenderer(timeSeriesChart), "al trailing,grow 0", 0);
-        candlestickChart.add(new ToolBarSelection<>(new String[]{"default", "red_green"}, s -> {
-            CandlestickRenderer renderer = (CandlestickRenderer) candlestickChart.getFreeChart().getXYPlot().getRenderer();
-            if (s == "default") {
-                renderer.setAutoPopulateSeriesPaint(true);
-                DefaultChartTheme.applyTheme(candlestickChart.getFreeChart());
-            } else {
-                renderer.setAutoPopulateSeriesPaint(false);
-                ChartCandlestickRenderer.initRedGreenColor(renderer);
-            }
-        }), "al trailing,grow 0", 0);
-        barChart.add(new ToolBarCategoryOrientation(barChart.getFreeChart()), "al trailing,grow 0", 0);
         panel.add(timeSeriesChart);
         panel.add(candlestickChart);
         panel.add(barChart);
