@@ -317,7 +317,7 @@ private Component createHeaderAction() {
                 .setLocation(Location.TRAILING, Location.TOP)
                 .setAnimateDistance(0.7f, 0);
         ModalDialog.showModal(this, new SimpleModalBorder(
-                new InputReportarProducto(), "Agregar nuevo producto", SimpleModalBorder.YES_NO_OPTION,
+                new InputFormAdminProductos(), "Agregar nuevo producto", SimpleModalBorder.YES_NO_OPTION,
                 (controller, action) -> { }), option);
     }
 
